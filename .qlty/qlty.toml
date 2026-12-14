@@ -17,8 +17,9 @@ exclude_patterns = [
   "*_min.*",
   "*-min.*",
   "*.min.*",
-  "**/*.d.ts",
   "**/.yarn/**",
+  "**/*.d.ts",
+  "**/assets/**",
   "**/bower_components/**",
   "**/build/**",
   "**/cache/**",
@@ -36,10 +37,9 @@ exclude_patterns = [
   "**/protos/**",
   "**/seed/**",
   "**/target/**",
+  "**/templates/**",
   "**/testdata/**",
   "**/vendor/**",
-  "**/assets/**",
-  "bin/*",
 ]
 
 test_patterns = [
@@ -56,37 +56,13 @@ test_patterns = [
 [smells]
 mode = "comment"
 
-[smells.boolean_logic]
-threshold = 4
-
-[smells.file_complexity]
-threshold = 55
-
-[smells.return_statements]
-threshold = 4
-
-[smells.nested_control_flow]
-threshold = 4
-
-[smells.function_parameters]
-threshold = 4
-
-[smells.function_complexity]
-threshold = 5
-
-[smells.duplication]
-threshold = 22
-
 [[source]]
 name = "default"
 default = true
 
-[[plugin]]
-name = "actionlint"
 
 [[plugin]]
-name = "markdownlint"
-mode = "disabled"
+name = "actionlint"
 
 [[plugin]]
 name = "osv-scanner"
@@ -102,8 +78,7 @@ package_file = "Gemfile"
 package_filters = ["rubocop"]
 
 [[plugin]]
-name = "trivy"
-drivers = ["config", "fs-vuln"]
+name = "trufflehog"
 
 [[plugin]]
-name = "trufflehog"
+name = "zizmor"
