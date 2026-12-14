@@ -20,7 +20,7 @@ RSpec.shared_examples 'multiple models' do |enum_name, **values|
         end
       end
 
-      other.each do |value, _|
+      other.each_key do |value|
         it "doesn't allow #{value} as a value" do
           expect { described_class.new(enum_name => value) }
             .to raise_error(ArgumentError, a_string_including(value.to_s, 'is not a valid', enum_name.to_s))
