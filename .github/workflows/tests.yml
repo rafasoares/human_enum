@@ -18,9 +18,14 @@ jobs:
     runs-on: ubuntu-latest
 
     steps:
-      - uses: actions/checkout@v5
+      - uses: GitHubSecurityLab/actions-permissions/monitor@v1
+        with:
+          config: ${{ vars.PERMISSIONS_CONFIG }}
+      - uses: actions/checkout@v7.0.1
+        with:
+          persist-credentials: false
 
-      - uses: ruby/setup-ruby@v1
+      - uses: ruby/setup-ruby@v1.349.0
         with:
           rubygems: latest
           bundler-cache: true
@@ -28,13 +33,13 @@ jobs:
       - name: Run specs
         run: bin/rspec --format json --out spec/reports/rspec.json
 
-      - uses: qltysh/qlty-action/coverage@v2
+      - uses: qltysh/qlty-action/coverage@v2.8.1
         with:
           oidc: true
           files: coverage/coverage.json
 
       - name: Upload test results
-        uses: actions/upload-artifact@v4
+        uses: actions/upload-artifact@v7.0.2
         if: success() || failure()
         with:
           name: test-results
@@ -55,9 +60,15 @@ jobs:
       BUNDLE_LOCKFILE: Gemfile.rails-${{ matrix.rails }}.lock
 
     steps:
-      - uses: actions/checkout@v4
+      - uses: GitHubSecurityLab/actions-permissions/monitor@v1
+        with:
+          config: ${{ vars.PERMISSIONS_CONFIG }}
 
-      - uses: ruby/setup-ruby@v1
+      - uses: actions/checkout@v7.0.1
+        with:
+          persist-credentials: false
+
+      - uses: ruby/setup-ruby@v1.349.0
         with:
           ruby-version: ${{ matrix.ruby }}
           rubygems: latest
@@ -65,3 +76,9 @@ jobs:
 
       - name: Run specs
         run: bin/rspec --no-profile
+
+  test-results:
+    needs:
+      - test-current
+      - test-matrix
+    uses: $/.github/workflows/test-results.yml

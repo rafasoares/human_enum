@@ -4,10 +4,12 @@ on:
   release:
     types: [published]
 
+permissions:
+  contents: read
+
 jobs:
   tests:
-    uses: ./.github/workflows/tests.yml
-    secrets: inherit
+    uses: $/.github/workflows/tests.yml
 
   publish:
     runs-on: ubuntu-latest
@@ -21,11 +23,17 @@ jobs:
       id-token: write
 
     steps:
-    - uses: actions/checkout@v4
+      - uses: GitHubSecurityLab/actions-permissions/monitor@v1
+        with:
+          config: ${{ vars.PERMISSIONS_CONFIG }}
 
-    - uses: ruby/setup-ruby@v1
-      with:
-        rubygems: latest
-        bundler-cache: true
+      - uses: actions/checkout@v7.0.1
+        with:
+          persist-credentials: false
 
-    - uses: rubygems/release-gem@v1
+      - uses: ruby/setup-ruby@v1.349.0
+        with:
+          rubygems: latest
+          bundler-cache: true
+
+      - uses: rubygems/release-gem@v1.5.0

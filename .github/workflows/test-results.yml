@@ -1,10 +1,6 @@
 name: test-results
 
-on:
-  workflow_run:
-    workflows: ["tests"]
-    types:
-      - completed
+on: workflow_call
 
 permissions:
   contents: read
@@ -18,7 +14,11 @@ jobs:
     runs-on: ubuntu-latest
 
     steps:
-      - uses: dorny/test-reporter@v1
+      - uses: GitHubSecurityLab/actions-permissions/monitor@v1
+        with:
+          config: ${{ vars.PERMISSIONS_CONFIG }}
+
+      - uses: dorny/test-reporter@v3.3.1
         with:
           name: rspec
           path: "*.json"
