@@ -8,7 +8,7 @@ return unless Plugin.loaded?("bundler-multilock")
 gemspec
 
 lockfile do
-    gem 'activerecord', '~> 8.1'
+  gem 'activerecord', '~> 8.1'
 end
 
 # rubocop:disable Bundler/DuplicatedGem
@@ -46,7 +46,5 @@ gem 'ruby-lsp-rspec', require: false
 gem 'guard', '~> 2.18'
 gem 'guard-rspec', '~> 4.7'
 gem 'guard-rubocop', '~> 1.5'
-
-
 
 gem 'simplecov', '~> 0.22.0'
