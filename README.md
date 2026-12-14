@@ -12,7 +12,7 @@ translations of enum values.
 
 This gem only supports actively maintained versions of Ruby and Rails. Currently, that is:
 
-* Ruby 3.2+
+* Ruby 3.3+
 * Rails 7.1+
 
 It may work with older versions, but it is not officially supported.

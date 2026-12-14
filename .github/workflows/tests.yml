@@ -18,27 +18,27 @@ jobs:
     runs-on: ubuntu-latest
 
     steps:
-    - uses: actions/checkout@v5
+      - uses: actions/checkout@v5
 
-    - uses: ruby/setup-ruby@v1
-      with:
-        rubygems: latest
-        bundler-cache: true
+      - uses: ruby/setup-ruby@v1
+        with:
+          rubygems: latest
+          bundler-cache: true
 
-    - name: Run specs
-      run: bin/rspec --format json --out spec/reports/rspec.json
+      - name: Run specs
+        run: bin/rspec --format json --out spec/reports/rspec.json
 
-    - uses: qltysh/qlty-action/coverage@v2
-      with:
-        oidc: true
-        files: coverage/coverage.json
+      - uses: qltysh/qlty-action/coverage@v2
+        with:
+          oidc: true
+          files: coverage/coverage.json
 
-    - name: Upload test results
-      uses: actions/upload-artifact@v4
-      if: success() || failure()
-      with:
-        name: test-results
-        path: spec/reports/rspec.json
+      - name: Upload test results
+        uses: actions/upload-artifact@v4
+        if: success() || failure()
+        with:
+          name: test-results
+          path: spec/reports/rspec.json
 
   test-matrix:
     name: Test against Ruby ${{ matrix.ruby }} and Rails ${{ matrix.rails }}
@@ -49,19 +49,19 @@ jobs:
     strategy:
       fail-fast: false
       matrix:
-        ruby: ['3.2', '3.3', '3.4']
-        rails: ['7.1', '7.2', '8.0']
+        ruby: ["3.3", "3.4", "4.0"]
+        rails: ["7.1", "7.2", "8.0"]
     env:
-      BUNDLE_LOCKFILE: rails-${{ matrix.rails }}
+      BUNDLE_LOCKFILE: Gemfile.rails-${{ matrix.rails }}.lock
 
     steps:
-    - uses: actions/checkout@v4
+      - uses: actions/checkout@v4
 
-    - uses: ruby/setup-ruby@v1
-      with:
-        ruby-version: ${{ matrix.ruby }}
-        rubygems: latest
-        bundler-cache: true
+      - uses: ruby/setup-ruby@v1
+        with:
+          ruby-version: ${{ matrix.ruby }}
+          rubygems: latest
+          bundler-cache: true
 
-    - name: Run specs
-      run: bin/rspec --no-profile
+      - name: Run specs
+        run: bin/rspec --no-profile
