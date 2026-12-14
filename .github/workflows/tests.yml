@@ -12,9 +12,6 @@ on:
 
 permissions:
   contents: read
-  actions: read
-  checks: write
-  id-token: write
 
 jobs:
   test-current:
@@ -22,9 +19,10 @@ jobs:
 
     runs-on: ubuntu-latest
 
-    steps:
-      - uses: GitHubSecurityLab/actions-permissions/monitor@v1
+    permissions:
+      id-token: write
 
+    steps:
       - uses: actions/checkout@v7.0.1
         with:
           persist-credentials: false
@@ -63,9 +61,10 @@ jobs:
     env:
       BUNDLE_LOCKFILE: Gemfile.rails-${{ matrix.rails }}.lock
 
-    steps:
-      - uses: GitHubSecurityLab/actions-permissions/monitor@v1
+    permissions:
+      id-token: write
 
+    steps:
       - uses: actions/checkout@v7.0.1
         with:
           persist-credentials: false
@@ -78,11 +77,3 @@ jobs:
 
       - name: Run specs
         run: bin/rspec --no-profile
-
-  test-results:
-    needs:
-      - test-current
-      - test-matrix
-    uses: $/.github/workflows/test-results.yml
-    secrets:
-      token: ${{ github.token }}

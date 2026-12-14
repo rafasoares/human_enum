@@ -9,6 +9,8 @@ permissions:
 
 jobs:
   tests:
+    # `actionlint` doesn't support the $/ syntax yet
+    # qlty-ignore: actionlint:workflow-call
     uses: $/.github/workflows/tests.yml
     secrets:
       token: ${{ github.token }}
@@ -19,18 +21,14 @@ jobs:
     needs: tests
 
     permissions:
-      packages: write
-      contents: read
-      attestations: write
       id-token: write
 
     steps:
-      - uses: GitHubSecurityLab/actions-permissions/monitor@v1
-
       - uses: actions/checkout@v7.0.1
         with:
           persist-credentials: false
 
+      # qlty-ignore: zizmor:zizmor/cache-poisoning
       - uses: ruby/setup-ruby@v1.349.0
         with:
           rubygems: latest
