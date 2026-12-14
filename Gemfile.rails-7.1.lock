@@ -2,7 +2,7 @@ PATH
   remote: .
   specs:
     human_enum (2.0.0)
-      activerecord (>= 6.1, < 9)
+      activerecord (>= 7.1, < 9)
 
 GEM
   remote: https://rubygems.org/
