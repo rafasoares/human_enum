@@ -2,8 +2,8 @@
 
 source 'https://rubygems.org'
 
-plugin "bundler-multilock", "~> 2.0"
-return unless Plugin.loaded?("bundler-multilock")
+plugin 'bundler-multilock', '~> 2.0'
+return unless Plugin.loaded?('bundler-multilock')
 
 gemspec
 
@@ -34,7 +34,7 @@ gem 'rspec', '~> 3.12'
 gem 'sqlite3', '~> 2.0'
 
 # Should match the version in .codeclimate.yml
-gem 'rubocop', '~> 1.56.3'
+gem 'rubocop', '>= 1.93'
 gem 'rubocop-performance'
 gem 'rubocop-rails'
 gem 'rubocop-rake'
