@@ -12,6 +12,7 @@ workflows:
     '.github/workflows/tests.yml':
         - 'actions/checkout@v7.0.1'
         - 'actions/upload-artifact@v7.0.2'
+        - 'github/gh-actions-lock@verify/v0.5.1'
         - 'qltysh/qlty-action@v2.8.1'
         - 'ruby/setup-ruby@v1.349.0'
 dependencies:
@@ -30,6 +31,11 @@ dependencies:
         commit: 'sha1-cfe4f467e06cc05e761e95598cef167f4cdde525'
         owner_id: 1588572
         repo_id: 300422142
+    'github/gh-actions-lock@verify/v0.5.1':
+        ref: 'verify/v0.5.1'
+        commit: 'sha1-5fa07d19c267d19e29f4341f10fdf7f516375038'
+        owner_id: 9919
+        repo_id: 1217640442
     'qltysh/qlty-action@v2.8.1':
         ref: 'v2.8.1'
         commit: 'sha1-56bee2d751c94b7bd8de22f64c9b5f398048e13f'
