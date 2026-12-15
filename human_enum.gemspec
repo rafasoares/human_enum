@@ -11,7 +11,7 @@ Gem::Specification.new do |spec|
   spec.email         = ['893971+rafasoares@users.noreply.github.com']
 
   # Should always be the lowest maintained version of Ruby
-  spec.required_ruby_version = '>= 3.2'
+  spec.required_ruby_version = '>= 3.3'
 
   spec.summary       = 'Adds simple and easy I18n support for Rails enums'
   spec.description   = 'This gem allows you to specify enum value translations
@@ -32,5 +32,5 @@ Gem::Specification.new do |spec|
   spec.executables   = spec.files.grep(%r{^exe/}) { |f| File.basename(f) }
   spec.require_paths = ['lib']
 
-  spec.add_dependency 'activerecord', '>= 6.1', '< 9'
+  spec.add_dependency 'activerecord', '>= 7.1', '< 9'
 end

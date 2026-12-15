@@ -2,28 +2,30 @@
 
 source 'https://rubygems.org'
 
+plugin 'bundler-multilock', '~> 2.0'
+return unless Plugin.loaded?('bundler-multilock')
+
 gemspec
 
-plugin 'bundler-multilock', '~> 1.4'
-return unless Plugin.installed?('bundler-multilock')
-
-Plugin.send(:load_plugin, 'bundler-multilock')
-
 lockfile do
-  gem 'activerecord', '~> 8.0'
+  gem 'activerecord', '~> 8.1'
 end
 
 # rubocop:disable Bundler/DuplicatedGem
-lockfile 'rails-7.1' do
+lockfile 'Gemfile.rails-7.1.lock' do
   gem 'activerecord', '~> 7.1.0'
 end
 
-lockfile 'rails-7.2' do
+lockfile 'Gemfile.rails-7.2.lock' do
   gem 'activerecord', '~> 7.2.0'
 end
 
-lockfile 'rails-8.0' do
+lockfile 'Gemfile.rails-8.0.lock' do
   gem 'activerecord', '~> 8.0.0'
+end
+
+lockfile 'Gemfile.rails-8.1.lock' do
+  gem 'activerecord', '~> 8.1.0'
 end
 # rubocop:enable Bundler/DuplicatedGem
 
@@ -32,7 +34,7 @@ gem 'rspec', '~> 3.12'
 gem 'sqlite3', '~> 2.0'
 
 # Should match the version in .codeclimate.yml
-gem 'rubocop', '~> 1.56.3'
+gem 'rubocop', '>= 1.93'
 gem 'rubocop-performance'
 gem 'rubocop-rails'
 gem 'rubocop-rake'

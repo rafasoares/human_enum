@@ -1,6 +1,8 @@
 name: test-results
 
 on:
+  # There's no alternative for this case
+  # qlty-ignore: zizmor:zizmor/dangerous-triggers
   workflow_run:
     workflows: ["tests"]
     types:
@@ -8,8 +10,6 @@ on:
 
 permissions:
   contents: read
-  actions: read
-  checks: write
 
 jobs:
   report:
@@ -17,8 +17,12 @@ jobs:
 
     runs-on: ubuntu-latest
 
+    permissions:
+      actions: read
+      checks: write
+
     steps:
-      - uses: dorny/test-reporter@v1
+      - uses: dorny/test-reporter@v3.3.1
         with:
           name: rspec
           path: "*.json"

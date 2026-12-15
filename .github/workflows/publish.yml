@@ -4,28 +4,34 @@ on:
   release:
     types: [published]
 
+permissions:
+  contents: read
+  # all jobs in this workflow need id-token
+  # qlty-ignore: zizmor:zizmor/excessive-permissions
+  id-token: write
+
 jobs:
   tests:
-    uses: ./.github/workflows/tests.yml
-    secrets: inherit
+    # `actionlint` doesn't support the $/ syntax yet
+    # qlty-ignore: actionlint:workflow-call
+    uses: $/.github/workflows/tests.yml
+    secrets:
+      token: ${{ github.token }}
 
   publish:
     runs-on: ubuntu-latest
 
     needs: tests
 
-    permissions:
-      packages: write
-      contents: read
-      attestations: write
-      id-token: write
-
     steps:
-    - uses: actions/checkout@v4
+      - uses: actions/checkout@v7.0.1
+        with:
+          persist-credentials: false
 
-    - uses: ruby/setup-ruby@v1
-      with:
-        rubygems: latest
-        bundler-cache: true
+      # qlty-ignore: zizmor:zizmor/cache-poisoning
+      - uses: ruby/setup-ruby@v1.349.0
+        with:
+          rubygems: latest
+          bundler-cache: true
 
-    - uses: rubygems/release-gem@v1
+      - uses: rubygems/release-gem@v1.5.0

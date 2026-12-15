@@ -2,6 +2,7 @@
 
 RSpec.shared_examples 'translations' do |enum_name, values|
   let(:plural_enum_name) { enum_name.to_s.pluralize }
+
   describe 'Model class methods' do
     subject(:translated_values) { TestModel.public_send(:"human_#{plural_enum_name}") }
 
