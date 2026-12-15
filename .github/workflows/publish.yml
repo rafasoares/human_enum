@@ -6,12 +6,12 @@ on:
 
 permissions:
   contents: read
+  # all jobs in this workflow need id-token
+  # qlty-ignore: zizmor:zizmor/excessive-permissions
+  id-token: write
 
 jobs:
   tests:
-    permissions:
-      contents: read
-      id-token: write
     # `actionlint` doesn't support the $/ syntax yet
     # qlty-ignore: actionlint:workflow-call
     uses: $/.github/workflows/tests.yml
@@ -22,9 +22,6 @@ jobs:
     runs-on: ubuntu-latest
 
     needs: tests
-
-    permissions:
-      id-token: write
 
     steps:
       - uses: actions/checkout@v7.0.1
